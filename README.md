@@ -6,6 +6,8 @@ Endura Drive is a car dealership platform where users can buy, sell, and trade n
 
 Live Site: https://endura-drive.vercel.app/
 
+<img src="https://personal-portfolio-one-taupe.vercel.app/Endura.jpeg" alt="Endura Drive Demo">
+
 # Table of Contents
 
 - [Features](#features)
