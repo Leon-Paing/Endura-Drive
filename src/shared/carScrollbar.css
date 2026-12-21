@@ -1,0 +1,70 @@
+@media (forced-colors: none) {
+  html:has(.road-scroll) {
+    scrollbar-width: none;
+  }
+  html:has(.road-scroll)::-webkit-scrollbar {
+    display: none;
+  }
+}
+.road-scroll {
+  --lane: 32px;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: var(--lane);
+  z-index: 25;
+  background: linear-gradient(90deg, #101114, #212227 50%, #101114);
+  border-inline: 1px solid #ffffff24;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.road-scroll:before {
+  content: '';
+  position: absolute;
+  inset: 0 3px;
+  border-inline: 1px solid #ffffff35;
+  background: repeating-linear-gradient(#ffffff58 0 10px, transparent 10px 22px)
+    center/2px 100% no-repeat;
+}
+.road-scroll:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.road-car {
+  width: 100%;
+  cursor: grab;
+  padding: 3px 1px;
+  will-change: transform;
+}
+.road-scroll:active .road-car {
+  cursor: grabbing;
+}
+.road-car svg {
+  width: 100%;
+  display: block;
+  filter: drop-shadow(0 0 4px #ff352663) drop-shadow(0 2px 3px #000);
+}
+.road-scroll[data-reverse='true'] svg {
+  transform: rotate(180deg);
+}
+.road-scroll:is(:hover, :focus-visible) svg {
+  filter: drop-shadow(0 0 6px #ff4538);
+}
+@media (max-width: 840px) {
+  .road-scroll {
+    --lane: 16px;
+    border: none;
+  }
+  .road-scroll:before {
+    inset: 0 1px;
+    background-size: 1px 100%;
+  }
+  .road-car {
+    padding: 2px 0;
+  }
+}
+@media (forced-colors: active) {
+  .road-scroll {
+    display: none;
+  }
+}

@@ -1,0 +1,501 @@
+#root:has(.tour) header {
+  position: sticky;
+  top: 0;
+}
+.tour {
+  height: calc(100svh - var(--head) + var(--cars) * 105svh);
+  background: #060609;
+}
+.tour.single {
+  height: auto;
+}
+.hero {
+  height: calc(100svh - var(--head));
+  min-height: 530px;
+  position: sticky;
+  top: var(--head);
+  isolation: isolate;
+  overflow: hidden;
+  --neon: color-mix(in srgb, var(--glow) 65%, white);
+  background: radial-gradient(ellipse at 65% 48%, #45454b, #08090c 78%);
+
+  color: white;
+}
+.stage,
+.stage > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 50%;
+}
+.stage canvas {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.stage canvas:active {
+  cursor: grabbing;
+}
+.stage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #050609e8, transparent 45%),
+    linear-gradient(
+      0deg,
+      #050609 0%,
+      transparent 33%,
+      transparent 78%,
+      #0506099c
+    );
+}
+.hero[data-status='ready'] canvas:not(.outgoing-frame) {
+  animation: ignition 1.3s both;
+}
+.hero .title {
+  animation: reveal 0.8s 0.25s both;
+}
+.hero:not([data-status='ready']) canvas {
+  visibility: hidden;
+}
+.title,
+.tools,
+.drag,
+.filmButton,
+.hotspot,
+.dashboard {
+  position: absolute;
+  z-index: 1;
+}
+.title {
+  top: 28%;
+  left: var(--edge);
+  pointer-events: none;
+}
+.title small,
+.drag,
+.lineup span,
+.callout small {
+  font: 500 10px 'Space Grotesk';
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d3d4db;
+}
+.title small {
+  margin-bottom: 5vh;
+}
+.title small:before {
+  background: var(--neon);
+  box-shadow: 0 0 12px var(--glow);
+}
+.title b {
+  font-size: clamp(14px, 1.35vw, 30px);
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+}
+.hero h1 {
+  font: italic 800 8.4vw/0.99 'Barlow Condensed';
+  text-transform: uppercase;
+  letter-spacing: -0.036em;
+  background: linear-gradient(white 28%, #a2a4ab 105%);
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.12em;
+  margin-left: -0.025em;
+}
+.title .motor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(13px, 1.2vw, 20px);
+  color: #eee;
+}
+.motor span {
+  width: 1px;
+  height: 14px;
+  background: #ffffff55;
+}
+.tools,
+.drag,
+.filmButton,
+.dashboard,
+.lineup {
+  display: flex;
+  align-items: center;
+}
+.tools,
+.filmButton {
+  top: 5%;
+  gap: 9px;
+}
+.tools {
+  right: var(--edge);
+}
+.tools button,
+.filmButton {
+  height: 40px;
+  border-radius: 40px;
+  border: 1px solid #ffffff45;
+  background: #090a0ca6;
+}
+.tools button {
+  width: 40px;
+}
+.tools svg,
+.filmButton svg,
+.drag svg {
+  font-size: 16px;
+}
+.filmButton {
+  left: var(--edge);
+  padding: 0 18px;
+  font-size: 13px;
+}
+.filmButton svg {
+  fill: var(--neon);
+  color: var(--neon);
+}
+.drag {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 17%;
+  gap: 10px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.drag svg {
+  animation: guide 2s infinite;
+}
+.single .drag {
+  display: none;
+}
+.dashboard {
+  bottom: 0;
+  left: var(--edge);
+  right: var(--edge);
+  height: 14%;
+  border-top: 1px solid #fff3;
+  justify-content: space-between;
+}
+.dashboard:before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  height: 2px;
+  width: calc(100% * var(--progress, 0));
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--glow);
+}
+.lineup {
+  gap: clamp(20px, 3.5vw, 80px);
+}
+.lineup button {
+  font: 700 clamp(19px, 2vw, 32px) 'Barlow Condensed';
+  text-transform: uppercase;
+  text-align: left;
+  color: #999aa1;
+}
+.lineup span {
+  display: block;
+  letter-spacing: 1px;
+  margin-bottom: 3px;
+}
+.lineup button[aria-pressed='true'],
+.lineup button:hover {
+  color: white;
+}
+.lineup button[aria-pressed='true'] span {
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--glow);
+}
+.hotspot {
+  transform: translate(-50%, -50%);
+  left: 72%;
+  top: 44%;
+}
+.hotspot button {
+  width: 30px;
+  height: 30px;
+  font-size: 21px;
+  background: #09090ba6;
+  border: 1px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #ffffff28;
+}
+.hotspot button:hover {
+  background: white;
+  color: black;
+}
+.callout {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 16px;
+  background: #09090cef;
+  border-left: 2px solid var(--neon);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.callout b {
+  font: 700 25px 'Barlow Condensed';
+  text-transform: uppercase;
+}
+.film :is(.tools, .title, .drag) {
+  display: none;
+}
+.film .stage:after {
+  background: linear-gradient(black 3%, transparent 3% 80%, #050509 87%);
+}
+.tour .tach {
+  z-index: 2;
+  pointer-events: none;
+}
+.tour .dashboard {
+  z-index: 3;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(16px);
+  }
+}
+@keyframes ignition {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes guide {
+  50% {
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 799px) {
+  .hero {
+    min-height: 635px;
+  }
+  .stage img {
+    object-fit: contain;
+  }
+  .stage:after {
+    background: linear-gradient(
+      #060709ce,
+      transparent 40%,
+      transparent 60%,
+      #050609 84%
+    );
+  }
+  .title {
+    top: 13%;
+    left: 0;
+    width: 100%;
+    text-align: center;
+  }
+  .title small {
+    display: none;
+  }
+  .title b {
+    font-size: 12px;
+  }
+  .hero h1 {
+    font-size: min(16vw, 10vh);
+  }
+  .title .motor {
+    justify-content: center;
+    margin-top: 7px;
+  }
+  .tools,
+  .filmButton {
+    top: 3%;
+    gap: 5px;
+  }
+  .tools button,
+  .filmButton {
+    height: 34px;
+  }
+  .tools button {
+    width: 34px;
+  }
+  .filmButton {
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .drag {
+    bottom: 22%;
+    font-size: 8px;
+  }
+  .dashboard {
+    height: 20%;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .lineup {
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .dashboard .action {
+    padding: 13px;
+    width: 100%;
+  }
+  .callout {
+    transform: none;
+    left: auto;
+    right: -20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero * {
+    animation: none !important;
+  }
+}
+.hero[data-enter='false'] canvas {
+  animation-duration: 0.6s;
+}
+.hero[data-enter='false'] .title {
+  animation-delay: 0s;
+  animation-duration: 0.45s;
+}
+.hero .emblem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  z-index: 2;
+  background: #050508;
+  color: #fff;
+  font: italic 800 clamp(32px, 5vw, 84px) 'Barlow Condensed';
+  text-transform: uppercase;
+  pointer-events: none;
+  animation: open-bay 1.05s both;
+}
+.emblem img {
+  width: 1.5em;
+  filter: drop-shadow(0 0 20px #ff281bb0);
+}
+@keyframes open-bay {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.14);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .emblem {
+    display: none;
+  }
+}
+@media (max-width: 799px) {
+  .title {
+    top: 11%;
+  }
+  .stage:after {
+    background: linear-gradient(
+      #060709ed 22%,
+      transparent 42%,
+      transparent 60%,
+      #050609 84%
+    );
+  }
+  .title .motor {
+    text-shadow: 0 2px 6px black;
+  }
+  .callout {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 800px) {
+  .hero h1 {
+    font-size: min(8.4vw, 14vh);
+  }
+  .title small {
+    margin-bottom: 3.4vh;
+  }
+  .title .motor {
+    margin-top: 12px;
+  }
+  .title {
+    top: 25%;
+  }
+}
+
+@media (max-height: 690px) and (orientation: landscape) {
+  .hero {
+    min-height: 0;
+  }
+  .tools,
+  .filmButton {
+    top: 2%;
+  }
+  .title small,
+  .drag {
+    display: none;
+  }
+  .title .motor {
+    margin-top: 5px;
+  }
+  .dashboard .action {
+    padding: 10px 15px;
+  }
+  .lineup button {
+    font-size: 17px;
+  }
+}
+@media (max-width: 799px) and (orientation: landscape) {
+  .hero {
+    min-height: 280px;
+  }
+  .title {
+    top: 6%;
+  }
+  .hero h1 {
+    font-size: 8vh;
+  }
+  .title b,
+  .title .motor {
+    display: none;
+  }
+  .dashboard {
+    height: 16%;
+    flex-direction: row;
+    gap: 30px;
+  }
+  .dashboard .action {
+    width: auto;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .tools button {
+    width: 27px;
+    height: 27px;
+  }
+}
+.stage .outgoing-frame {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,557 @@
+#root {
+  isolation: isolate;
+}
+.atmosphere,
+.grain,
+.wipe,
+.pointer-light,
+.hero .mist {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+}
+.atmosphere {
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(118deg, #06070a, #111216 58%, #08090b);
+}
+.atmosphere > * {
+  position: absolute;
+  inset: 0;
+}
+.radiance {
+  background:
+    radial-gradient(
+      ellipse 55% 70% at 95% 24%,
+      color-mix(in srgb, var(--aura) 26%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 46% 38% at 2% 92%,
+      color-mix(in srgb, var(--aura) 18%, transparent),
+      transparent
+    );
+  animation: breathe 8s ease-in-out infinite alternate;
+}
+.scene-details .radiance {
+  background:
+    radial-gradient(
+      ellipse 60% 55% at 20% 37%,
+      color-mix(in srgb, var(--aura) 48%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 40% 65% at 100% 56%,
+      color-mix(in srgb, var(--aura) 22%, transparent),
+      transparent
+    );
+}
+.mist,
+.hero .mist {
+  position: absolute;
+  inset: -15%;
+  background: url('/fog.svg') center/cover;
+  mask-image: linear-gradient(117deg, #0002, black 63%, #0004);
+  opacity: 0.26;
+  animation: smoke 24s ease-in-out infinite alternate;
+}
+.hero .mist {
+  opacity: 0.16;
+}
+.motes,
+.motes:after {
+  content: '';
+  position: absolute;
+  inset: -15% -10% -24%;
+  background:
+    radial-gradient(circle at 15% 68%, #fff9 0.7px, transparent 1.6px) 0 0/193px
+      247px,
+    radial-gradient(circle at 61% 24%, var(--aura) 1px, transparent 2px) 0
+      0/327px 165px;
+  opacity: 0.6;
+  animation: lift 25s linear infinite alternate;
+}
+.motes:after {
+  inset: 20%;
+  opacity: 0.32;
+  animation-duration: 14s;
+  transform: scale(1.4);
+}
+.grain {
+  background: url('/grain.svg');
+  opacity: 0.04;
+  z-index: 6;
+  inset: -12px;
+  animation: noise 0.8s steps(4) infinite;
+}
+.trace {
+  height: 1px;
+  top: 71%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--aura), white);
+  box-shadow: 0 0 8px var(--aura);
+  animation: pass 10s linear infinite;
+}
+.road {
+  perspective: 460px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent 19%, black 42%);
+}
+.road div,
+.draft-grid {
+  background-image:
+    linear-gradient(#cbd5ff28 1px, transparent 1px),
+    linear-gradient(90deg, #cbd5ff1a 1px, transparent 1px);
+  background-size: 65px 65px;
+}
+.road div {
+  position: absolute;
+  inset: 26% -20% -16%;
+  transform-origin: 50% 0;
+  transform: rotateX(53deg);
+  animation: road 4s linear infinite;
+}
+.road i {
+  position: absolute;
+  top: 33%;
+  left: 66%;
+  height: 90%;
+  width: 3px;
+  background: linear-gradient(transparent, #ff2830, white);
+  box-shadow: 0 0 10px #ff2525;
+  transform-origin: top;
+  animation: trail 5s ease-in infinite;
+}
+.road i + i {
+  left: 34%;
+  animation-delay: -2s;
+  --turn: 55deg;
+}
+.ceiling {
+  height: 58%;
+  display: flex;
+  justify-content: space-around;
+  transform: perspective(540px) rotateX(-63deg);
+  transform-origin: bottom;
+  background: repeating-linear-gradient(
+    0deg,
+    #1a1b20 0 6px,
+    transparent 8px 140px
+  );
+  opacity: 0.58;
+  mask-image: linear-gradient(black 38%, transparent);
+}
+.ceiling i {
+  width: 9px;
+  background: #ededff;
+  box-shadow:
+    0 0 18px 6px #c2cdfc,
+    0 0 80px 30px #879dc455;
+  animation: lamp 4s ease infinite alternate;
+}
+.ceiling i + i {
+  animation-delay: -2s;
+}
+.draft-grid {
+  inset: -37px;
+  background-size: 37px 37px;
+  mask-image: linear-gradient(90deg, transparent 20%, black);
+  animation: diagram 15s linear infinite;
+}
+.pointer-light {
+  inset: 0 auto auto 0;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.pointer-light:before,
+.pointer-light:after {
+  content: '';
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.pointer-light:before {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(#ff473018, transparent 68%);
+}
+.pointer-light:after {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #ff6753ab;
+  box-shadow: 0 0 10px #ff352262;
+  transition:
+    width 0.18s,
+    height 0.18s;
+}
+.pointer-light.interactive:after {
+  width: 42px;
+  height: 42px;
+}
+.wipe {
+  z-index: 15;
+  inset: 0 auto 0 0;
+  width: 24vw;
+  background: linear-gradient(90deg, transparent, #ff251866 97%, #ff5143 100%);
+  animation: sweep 0.55s cubic-bezier(0.5, 0.1, 0.15, 1) both;
+}
+.tach {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #07080acc;
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  animation: reveal 0.35s 0.15s both;
+}
+.tach svg {
+  width: 155px;
+}
+.needle {
+  transform-origin: 90px 90px;
+  animation: rev 1.2s ease-in-out infinite alternate;
+}
+.tach strong {
+  display: flex;
+  gap: 7px;
+  text-transform: uppercase;
+  font: italic 800 23px 'Barlow Condensed';
+}
+.tach img {
+  width: 30px;
+}
+@keyframes rev {
+  to {
+    transform: rotate(166deg);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(430%);
+  }
+}
+@keyframes smoke {
+  from {
+    transform: translate(-6%, 4%) scale(1.1);
+  }
+  to {
+    transform: translate(8%, -6%) scale(1.25);
+  }
+}
+@keyframes lift {
+  to {
+    translate: 7% -17%;
+  }
+}
+@keyframes noise {
+  to {
+    transform: translate(10px, -10px);
+  }
+}
+@keyframes breathe {
+  to {
+    opacity: 0.62;
+    transform: scale(1.25);
+  }
+}
+@keyframes pass {
+  0%,
+  75% {
+    transform: translateX(-105%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+@keyframes road {
+  to {
+    transform: rotateX(53deg) translateY(-65px);
+  }
+}
+@keyframes diagram {
+  to {
+    transform: translate(37px, 37px);
+  }
+}
+@keyframes trail {
+  from {
+    transform: rotate(var(--turn, -55deg)) translateY(-110%);
+  }
+  to {
+    transform: rotate(var(--turn, -55deg)) translateY(135%);
+  }
+}
+@keyframes lamp {
+  to {
+    opacity: 0.35;
+  }
+}
+.vehicle-scene {
+  position: relative;
+  align-self: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 1.28;
+}
+.vehicle-scene canvas,
+.vehicle-scene img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: default;
+  touch-action: auto;
+}
+.reel {
+  background: radial-gradient(
+    ellipse at 56% 43%,
+    #6a666a,
+    #24242a 46%,
+    #070809 79%
+  );
+  mask-image: linear-gradient(black 97%, transparent);
+  border-radius: 10px;
+}
+.reel:before {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  border-top: 2px solid #ff5747;
+  box-shadow: 0 0 22px red;
+  background: linear-gradient(#331e20, #08080c);
+}
+.reel:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 70px #07080b;
+}
+.blueprint {
+  container-type: inline-size;
+  background:
+    linear-gradient(transparent 49.8%, #ffffff30 50%, transparent 50.2%),
+    linear-gradient(90deg, transparent 49.8%, #ffffff30 50%, transparent 50.2%);
+  border: 1px dashed #ffffff3b;
+}
+.blueprint:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ff6e60;
+  box-shadow: 0 0 14px 3px #ff392d;
+  left: 1%;
+  animation: scan 5s infinite alternate ease-in-out;
+}
+@keyframes scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(98cqw);
+  }
+}
+.city-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1b1e22;
+  isolation: isolate;
+  height: clamp(340px, 36vw, 510px);
+}
+.city-map iframe {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  background: #111;
+}
+.map-streets {
+  position: absolute;
+  inset: -5%;
+  background: url('/yangon.svg') center/cover;
+  animation: map-zoom 18s ease-in-out infinite alternate;
+}
+@keyframes map-zoom {
+  to {
+    transform: scale(1.09);
+  }
+}
+.attribution,
+.map-mode {
+  position: absolute;
+  padding: 7px 10px;
+  background: #08090ce6;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.attribution {
+  bottom: 0;
+  right: 0;
+  font-size: 10px;
+}
+.map-mode {
+  right: 12px;
+  top: 12px;
+}
+.pin,
+.pin:before,
+.pin:after {
+  border-radius: 50%;
+  position: absolute;
+  pointer-events: none;
+}
+.pin {
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  background: var(--red);
+  border: 2px solid white;
+  box-shadow: 0 0 22px red;
+  transform: translate(-50%, -50%);
+}
+.pin:before,
+.pin:after {
+  content: '';
+  inset: -5px;
+  border: 1px solid #ff4336;
+  animation: ping 3s linear infinite;
+}
+.pin:after {
+  animation-delay: -1.5s;
+}
+@keyframes ping {
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+
+.directions {
+  position: absolute;
+  bottom: 22px;
+  left: 18px;
+  background: #08090ce8;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .action,
+  .garage,
+  .filmButton,
+  .tools button {
+    translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 9px);
+  }
+  .grid article {
+    rotate: calc(-1 * var(--my, 0)) var(--mx, 0) 0
+      calc((abs(var(--mx, 0)) + abs(var(--my, 0))) * 5deg);
+    transition:
+      rotate 0.25s,
+      box-shadow 0.35s;
+  }
+  .grid {
+    perspective: 1650px;
+  }
+  .grid article:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      #ffffff21 46%,
+      transparent 59%
+    );
+    background-size: 240% 100%;
+    background-position: calc(50% - var(--mx, 0) * 105%) 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .grid article:hover:after {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page h2,
+  .page > .split h3 {
+    animation: type-in 0.65s cubic-bezier(0.22, 0.76, 0.26, 1) both;
+  }
+  @keyframes type-in {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+      clip-path: inset(0 0 98%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .about-intro .heading {
+      animation: depth linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes depth {
+      to {
+        translate: 0 -55px;
+      }
+    }
+    .grid article:nth-child(3n + 2) {
+      animation-range: entry 4% entry 44%;
+    }
+    .grid article:nth-child(3n) {
+      animation-range: entry 8% entry 48%;
+    }
+  }
+}
+@media (max-width: 760px) {
+  .grain,
+  .pointer-light {
+    display: none;
+  }
+  .motes:after {
+    display: none;
+  }
+  .vehicle-scene {
+    aspect-ratio: 1.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-streets,
+  .atmosphere *,
+  .atmosphere *:after,
+  .grain,
+  .wipe,
+  .needle,
+  .blueprint:after,
+  .pin:before,
+  .pin:after,
+  .tach {
+    animation: none !important;
+  }
+  .pointer-light,
+  .wipe,
+  .trace,
+  .road i,
+  .blueprint:after {
+    display: none;
+  }
+}
+
+/* Hold decorative layers still during native scrolling. */
+.atmosphere.scrolling *,
+.atmosphere.scrolling *:after,
+.atmosphere.scrolling + .grain {
+  animation-play-state: paused;
+}

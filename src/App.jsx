@@ -1,44 +1,31 @@
-import { useState } from 'react';
-import Navbar from './components/Navbar';
-import './index.css';
-import Home from './Pages/Home';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import Contact from './Pages/Contact';
-import Stocks from './Pages/Stocks';
-import AboutUs from './Pages/AboutUs';
-import Sell from './Pages/Sell';
-import 'typeface-lato';
-import 'typeface-poppins';
-import 'typeface-montserrat';
-import 'typeface-oswald';
-import CarContextProvider from './Context/carContext';
-import Garage from './Pages/Garage';
-import Details from './Pages/Details';
-
-
-function App() {
-
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import Layout from './shared/Layout'
+import Home from './features/showroom/Home'
+import Inventory from './features/inventory/Inventory'
+import Details from './features/inventory/Details'
+import { useGarage } from './features/garage/useGarage'
+import Garage from './features/garage/Garage'
+import { About, Contact } from './features/dealership/Dealership'
+import Sell from './features/sell/Sell'
+export default function App() {
+  const garage = useGarage()
   return (
-    <>
-    
-      <div className='w-screen h-auto flex flex-col items-center text-slate-200 top-0 bg-slate-900 font-oswald tracking-widest'>
-        <CarContextProvider>
-        <Router>
-          <Routes>
-            <Route path='/' element={<Home/>}></Route>
-            <Route path='/stocks' element={<Stocks/>}></Route>
-            <Route path='/contact' element={<Contact/>}></Route>
-            <Route path='/about' element={<AboutUs/>}></Route>
-            <Route path='/sell' element={<Sell/>}></Route>
-            <Route path='/garage' element={<Garage/>}></Route>
-            <Route path='/details/:carname' element={<Details/>}></Route>
-          </Routes>
-        </Router>
-        </CarContextProvider>
-      </div>
-      
-    </>
+    <BrowserRouter>
+      <Layout count={garage.count}>
+        <Routes>
+          <Route path="/" element={<Home garage={garage} />} />
+          <Route path="/stocks" element={<Inventory garage={garage} />} />
+          <Route
+            path="/details/:carname"
+            element={<Details garage={garage} />}
+          />
+          <Route path="/garage" element={<Garage garage={garage} />} />
+          <Route path="/sell" element={<Sell />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate replace to="/" />} />
+        </Routes>
+      </Layout>
+    </BrowserRouter>
   )
 }
-
-export default App;
